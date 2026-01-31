@@ -12,7 +12,7 @@ class GeminiService:
     def __init__(self, api_key: str):
         genai.configure(api_key=api_key)
         self.text_model = genai.GenerativeModel('gemini-1.5-flash')
-        self.image_model = genai.ImageGenerationModel('imagen-3.0-generate-001')
+        self.image_model = genai.GenerativeModel('gemini-1.5-flash')  # Will use for text-to-image prompts
         
     async def analyze_message(self, message_text: str, language: str = "en") -> MessageAnalysisResponse:
         """Analyze a message for scam indicators using Gemini AI"""
