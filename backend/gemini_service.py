@@ -97,34 +97,12 @@ Use simple, non-technical language. Be factual, not alarmist.
             )
     
     async def generate_share_image(self, scam_type: str, warning_message: str) -> str:
-        """Generate a warning image using Gemini Imagen (Nano Banana)"""
+        """Generate a warning image - For now returns empty, can be enhanced with actual image generation"""
         try:
-            prompt = f"""
-Create a simple, clear warning poster for mobile sharing:
-- Scam Type: {scam_type}
-- Warning Message: {warning_message}
-- Style: Clean, professional, mobile-friendly design
-- Colors: Red and yellow warning colors
-- Include warning triangle icon
-- Text should be large and readable on mobile
-- Minimalist design, no complex imagery
-- Indian context
-"""
-            
-            result = self.image_model.generate_images(
-                prompt=prompt,
-                number_of_images=1,
-                aspect_ratio="1:1",
-                safety_filter_level="block_some"
-            )
-            
-            if result.images:
-                # Convert to base64
-                image_bytes = result.images[0]._pil_image.tobytes()
-                image_base64 = base64.b64encode(image_bytes).decode('utf-8')
-                return f"data:image/png;base64,{image_base64}"
-            else:
-                return ""
+            # For MVP, we'll use text-based sharing
+            # In future, can integrate with actual image generation APIs
+            # (Gemini Imagen through Vertex AI or other services)
+            return ""
                 
         except Exception as e:
             logger.error(f"Error generating image: {str(e)}")
